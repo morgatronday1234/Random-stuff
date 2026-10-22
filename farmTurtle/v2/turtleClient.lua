@@ -8,6 +8,9 @@ local modem = peripheral.wrap("left")
 local selfTurtle = "berry#1"
 modem.open(42424)
 
+local fuelRefuelValue = 500
+local fuelCritValue = 100
+
 if not (fs.exists("runawayState.json")) then
  print("State file does not exist, Creating file.")
  local createStateFile = fs.open("runawayState.json", "w")
@@ -148,7 +151,7 @@ local function networkLoop() while(true) do
   if (pass) and (data.name ~= "minecraft:cobblestone") and (currentTurtleFuel > 100) then
    print("Not at home, Trying to aline.")
    doCycle()
-  elseif (currentTurtleFuel < 100) then
+  elseif (currentTurtleFuel < fuelCritValue) then
    error("Cannot aline to home, Not enough fuel.")
   end
   
@@ -157,9 +160,9 @@ local function networkLoop() while(true) do
    local berryPers = ((rawData.data.bushesReady/rawData.data.totalBushes)*100)
    
    print(("Berry Bushes Ready: \n%s%% (%s/%s)"):format(math.floor(berryPers), rawData.data.bushesReady, rawData.data.totalBushes))
-   if (berryPers > 90) and (currentTurtleFuel > 100) then
+   if (berryPers > 90) and (currentTurtleFuel > fuelRefuelValue) then
     doCycle()
-   elseif (currentTurtleFuel < 100) then
+   elseif (currentTurtleFuel < fuelRefuelValue) then
     refuel()
    end
   end
