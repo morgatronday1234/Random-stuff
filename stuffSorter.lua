@@ -1,3 +1,6 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
 expect = require("cc.expect").expect
 
 
