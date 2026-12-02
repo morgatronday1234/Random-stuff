@@ -1,3 +1,6 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
 require("killMobs")
 local expect = require("cc.expect")
 local module = peripheral.wrap("back")
