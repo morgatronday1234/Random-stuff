@@ -1,4 +1,4 @@
---This project- You know what? Fuck the license. Do what you want with the code! Just please give some credit ::3
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
 --You may want to rename this file to 'startup.lua' or put it in the startup/ directory
 
