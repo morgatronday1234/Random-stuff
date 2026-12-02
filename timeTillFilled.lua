@@ -1,3 +1,6 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
 local transf = peripheral.wrap("bottom")
 local cir = peripheral.wrap("block_reader_0")
 local mon = peripheral.wrap("monitor_0")
