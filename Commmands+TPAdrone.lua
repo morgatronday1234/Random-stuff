@@ -1,29 +1,29 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
 
-chat = peripheral.wrap("right")
-dNight = peripheral.wrap("minecraft:dispenser_1")
-dDay = peripheral.wrap("minecraft:dispenser_0")
-drone = peripheral.wrap("drone_interface_0")
-pl = peripheral.wrap("playerDetector_0")
+local chat = peripheral.wrap("right")
+local dNight = peripheral.wrap("minecraft:dispenser_1")
+local dDay = peripheral.wrap("minecraft:dispenser_0")
+local drone = peripheral.wrap("drone_interface_0")
+local pl = peripheral.wrap("playerDetector_0")
 
 --Players banned from commands
 blacklist = {
+ 
 }
 
 --Vscode breaks this...
-sgchar = utf8.char(21)
+local sgchar = utf8.char(21)
 
 --drone TPA block vars
-minPressure = 5.0
+local minPressure = 5.0
 
 
 --Help function, Do not touch.--
 function help()
- htext = sgchar.."oCommands:\n "
+ local htext = sgchar.."oCommands:\n "
  for command, info in pairs(helpIndex) do
-  htext = htext.."\""..command.."\": "..info.."\n"
+  htext = htext..("\"%s"\": %s\n"):format(command, info)
  end
 
  chat.sendMessageToPlayer(htext, user, "WIP", "<>")
@@ -52,11 +52,11 @@ function night()
 end
 
 function amount()
- dNightList = dNight.list()
- dDayList = dDay.list()
+ local dNightList = dNight.list()
+ local dDayList = dDay.list()
  
- nightCount = 0
- dayCount = 0
+ local nightCount = 0
+ local dayCount = 0
  for _, dnli in pairs(dNightList) do
   nightCount = nightCount +dnli.count
  end
@@ -64,7 +64,7 @@ function amount()
   dayCount = dayCount +ddli.count
  end
 
- atext = sgchar.."oCurrent amounts:\n night: "..nightCount.."\n day: "..dayCount
+ local atext = sgchar..("oCurrent amounts:\n night: %s\n day: %s"):format(nightCount, dayCount)
  chat.sendMessageToPlayer(atext, user, "WIP", "<>")
  print(user, message, isHidden)
 end
@@ -76,18 +76,18 @@ end
 
 --Drone TPA block--
  function returnHome()
- drone.addArea(234, 173, 2123)--Charger pos
- drone.setAction("teleport")
- drone.clearArea()
- repeat
+  drone.addArea(234, 173, 2123)--Charger pos
+  drone.setAction("teleport")
+  drone.clearArea()
+  repeat
    os.sleep(0.3)
- until (drone.isActionDone() == true)
+  until (drone.isActionDone() == true)
 end
 
 function tpToPlayer(player)
- players = pl.getOnlinePlayers()
+ local players = pl.getOnlinePlayers()
 
- pass = false
+ local pass = false
  for _, curPlayer in pairs(players) do
   if (curPlayer == player) then
    pass = true 
@@ -105,9 +105,11 @@ function tpToPlayer(player)
   
   drone.addArea(playerData.x, playerData.y, playerData.z)
   drone.setAction("teleport")
+  
   repeat
    os.sleep(0.3)
   until (drone.isActionDone() == true)
+  
   drone.clearArea()
   return true
  elseif (pass == false) then
@@ -116,11 +118,11 @@ function tpToPlayer(player)
 end
 
 function importPlayer(player)
- playerData = pl.getPlayerPos(player)
+ local playerData = pl.getPlayerPos(player)
  --drone.addWhitelistText("@player")
 
- pos1, pos2 = {playerData.x-1, playerData.y-1, playerData.z-1}, {playerData.x+1, playerData.y+1, playerData.z+1}
- drone.addArea(pos1[1], pos1[2], pos1[3], pos2[1], pos2[2], pos2[3], "Filled")
+ local pos1, pos2 = {playerData.x-1, playerData.y-1, playerData.z-1}, {playerData.x+1, playerData.y+1, playerData.z+1}
+ drone.addArea(table.unpack(pos1), table.unpack(pos2), "Filled")
  drone.setAction("entity_import")
  os.sleep(2)
  drone.abortAction()--Doesn't abide by isActionDone, So we abort it to prevent it from regrabing you.
@@ -130,7 +132,7 @@ function importPlayer(player)
 end
 
 function exportPlayer()
- dx, dy, dz = drone.getDronePosition()
+ local dx, dy, dz = drone.getDronePosition()
 
  drone.addArea(dx, dy, dz)
  drone.setAction("entity_export")
@@ -151,7 +153,7 @@ end
 
 
 --This is just the help index, This is for the help command. If you want to add a new command do that in the commands table
-helpIndex = {
+local helpIndex = {
  ["</>day"] = "Sets the time to day",
  ["</>night"] = "Set the time to night",
  ["</>amount"] = "Show the remaining tablets left",
@@ -160,7 +162,7 @@ helpIndex = {
 }
 
 --New commands get added here, The help index is above
-commands = {
+local commands = {
  ["</>day"] = day,
  ["</>night"] = night,
  ["</>amount"] = amount,
@@ -170,9 +172,9 @@ commands = {
 
 --Thing is the thing that checks for commands
 while(true) do
- event, user, message, _, isHidden = os.pullEvent("chat")
+ local event, user, message, _, isHidden = os.pullEvent("chat")
 
- pass = true
+ local pass = true
  for _, bname in pairs(blacklist) do
   if (bname == user) then
    pass = false
@@ -188,6 +190,3 @@ while(true) do
   end
  end
 end
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!
