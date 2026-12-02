@@ -1,7 +1,7 @@
---This project- You know what? Fuck the license. Do what you want with the code! Just please give some credit ::3
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
 
---From here: https://devforum.roblox.com/t/rainbow-rgb-algorithm/1146696/4
+--Function from here: https://devforum.roblox.com/t/rainbow-rgb-algorithm/1146696/4
 local function getPositiveAngleDiff(a, b) return a < b and a+360-b or a-b; end
 local function getRainbowRGB(num)
     local angle = num*360
@@ -32,6 +32,7 @@ local function clamp(value, min, max)
  return value
 end
 
+--Unused function
 function isOverLimit(value)
  if (value > 15) then
   return 0
