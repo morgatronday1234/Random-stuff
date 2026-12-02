@@ -1,10 +1,13 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
 local monitors = {peripheral.find("monitor")}
 local batts = {peripheral.find("ntm_energy_storage")}
 
 
 --For every monitor defined apply the window prototype
 local windowPrototype = {}
-local nMonitors = {} setmetatable(nMonitors, {["__index"]=table})
+local nMonitors = setmetatable({}, {["__index"]=table})
 for _, termObj in pairs(monitors) do 
  nMonitors:insert(
   setmetatable(termObj, {
