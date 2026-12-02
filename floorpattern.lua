@@ -1,13 +1,12 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
-forg = peripheral.wrap("left")
 
-ancs = forg.detectAnchors()
+local forg = peripheral.wrap("left")
+local ancs = forg.detectAnchors()
 
 
-ancMaxX = 0
-ancMaxZ = 0
+local ancMaxX = 0
+local ancMaxZ = 0
 for _, anc in pairs(ancs) do
  if (anc.x > ancMaxX) then
   ancMaxX = anc.x
@@ -18,16 +17,23 @@ for _, anc in pairs(ancs) do
  end
 end
 
-function createPattern(maxSize)
- frames = {}
- 
+
+local function createPattern(maxSize)
+ local frames = {}
+
+ local frame = setmetatable({}, {["__index"]=table})
  for step=1, maxSize do
   frame = {}
 
   for ancCurX=1, step do
    ancCurZ = (step-ancCurX) +1
+   
    if (ancCurZ <= maxSize) then
-    table.insert(frame, {["x"] = ancCurX, ["y"]=0, ["z"] = ancCurZ})
+    frame:insert({
+     ["x"] = ancCurX, 
+     ["y"] = 0, 
+     ["z"] = ancCurZ
+    })
    end
   end
 
@@ -35,15 +41,19 @@ function createPattern(maxSize)
  end
  
  --Filling part
- for step = maxSize +1, (maxSize * 2) -1 do
+ for step=(maxSize +1), (maxSize * 2) -1 do
   frame = {}
-  offset = step - maxSize
+  local offset = step - maxSize
 
-  for ancCurX=1 + offset, maxSize do
+  for ancCurX=(1 +offset), maxSize do
    ancCurZ = maxSize - (ancCurX-offset -1)
 
    if (ancCurZ <= maxSize) and (ancCurZ > 0) then
-    table.insert(frame, {["x"] = ancCurX, ["y"]=0, ["z"] = ancCurZ})
+    frame:insert({
+     ["x"] = ancCurX, 
+     ["y"] = 0, 
+     ["z"] = ancCurZ
+    })
    end
   end
 
@@ -52,12 +62,12 @@ function createPattern(maxSize)
  
  return frames
 end
-frames = createPattern(ancMaxX)
+local frames = createPattern(ancMaxX)
 --Make it dynmaic they said, They didn't say that'd be easy...
 
-block = "minecraft:dirt"
-blockI = 1
-blocks = {"minecraft:amethyst_block", "the_bumblezone:filled_porous_honeycomb_block", "biomeswevegone:skyris_planks", "minecraft:sculk"}
+local block = "minecraft:dirt"
+local blockI = 1
+local blocks = {"minecraft:amethyst_block", "the_bumblezone:filled_porous_honeycomb_block", "biomeswevegone:skyris_planks", "minecraft:sculk"}
 while(true) do
  for _, frame in pairs(frames) do
   forg.forgeRealityPieces(frame, {["block"]=blocks[blockI]})
@@ -70,7 +80,3 @@ while(true) do
   blockI = blockI +1
  end
 end
-
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!
