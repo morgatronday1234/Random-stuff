@@ -1,5 +1,5 @@
---Made by Morgatron
---https://github.com/morgatronday1234/Random-stuff/blob/main/Replethora-Laser-Turret.lua
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
 
 
 local monitor = peripheral.wrap("monitor_1013")
