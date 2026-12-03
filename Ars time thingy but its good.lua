@@ -99,7 +99,3 @@ while(true) do
  end
  --]]
 end
-
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!
