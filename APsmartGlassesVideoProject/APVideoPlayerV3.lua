@@ -1,5 +1,7 @@
---This project- You know what? Fuck the license. Do what you want with the code! Just please give some credit ::3
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
+
+--WARNING! This was built for a DEV version of 0.8, Function names have changed!
 
 
 local expect = require("cc.expect")
