@@ -1,6 +1,5 @@
---This project is under the CC-BY-NC-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
 
 fs.delete("/startup/")
 
@@ -18,7 +17,3 @@ fs.move("schizo.lua", "/startup/.uwu/schizo.lua")
 fs.move("..uwu.lua", "/startup/..uwu.lua")
 
 os.reboot()
-
---This project is under the CC-BY-NC-4.0 license
---https://github.com/morgatronday1234
---Read the license!
