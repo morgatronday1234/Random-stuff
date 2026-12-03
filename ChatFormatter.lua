@@ -1,10 +1,11 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
 
-chat = peripheral.wrap("left")
+--WARNING! This was built for AP 0.7, It may need changes for 0.8+!
 
-nicknames = {
+local chat = peripheral.wrap("left")
+
+local nicknames = {
 }
 
 local function getNickname(name)
@@ -17,21 +18,22 @@ local function getNickname(name)
  end
 end
 
-function ChatModifier() while(true) do
- event, user, message, _, invisible = os.pullEvent("chat")
+local function ChatModifier() while(true) do
+ local event, user, message, _, invisible = os.pullEvent("chat")
 
- if (invisible) and (string.find(message, "c ") == 1) then
-  print("color", string.find(message, "c "))
-  message = string.gsub(message, "c ", "")
+ if (invisible) and (message:find("c ") == 1) then
+  print("color", message:find(, "c "))
+  message = message:gsub("c ", "")
 
-  messageOut = string.gsub(message, "&([0-9a-fkimnor])", utf8.char(167).."%1") 
+  messageOut = message:gsub("&([0-9a-fkimnor])", utf8.char(167).."%1") 
   chat.sendMessage(messageOut, getNickname(user), "<>")
- elseif (invisible) and (string.find(message, "f ") == 1) then
-  print("Format", string.find(message, "f "))
-  message = string.gsub(message, "f ", "")
+ elseif (invisible) and (message:find("f ") == 1) then
+  print("Format", message:find("f "))
+  message = message:gsub("f ", "")
   messageOut = message
   
-  pass, err = pcall(chat.sendFormattedMessage, messageOut, getNickname(user), "<>")
+  local pass, err = pcall(chat.sendFormattedMessage, messageOut, getNickname(user), "<>")
+  local errorMessageJson;
   if not (pass) then
    errorMessageJson = textutils.serialiseJSON({
     {
@@ -61,8 +63,4 @@ function ChatModifier() while(true) do
 end end
 
 parallel.waitForAny(ChatModifier)
-
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!
 
