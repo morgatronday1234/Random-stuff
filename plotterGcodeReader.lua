@@ -1,4 +1,5 @@
---Made by morgatron
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
 --Silly project made in about a hour for a discord call in the Minecraft Computer Mods discord, A web plotter.
 
 local args = {...}

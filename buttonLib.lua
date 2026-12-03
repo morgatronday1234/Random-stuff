@@ -1,6 +1,7 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
+
+--Just don't every use this- This was learning project done YEARS ago, Just use a lib from the Minecraft Computer Mods discord.
 
 function prep()
  term.setBackgroundColor(colors.black)

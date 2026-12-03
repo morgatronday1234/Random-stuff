@@ -1,7 +1,7 @@
---This project- You know what? Fuck the license. Do what you want with the code! Just please give some credit ::3
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
 
-local left, right = peripheral.wrap("Create_SequencedGearshift_1"), peripheral.wrap("Create_SequencedGearshift_0")
+local left, right = peripheral.wrap("Create_SequencedGearshift_1"), peripheral.wrap("Create_SequencedGearshift_0") -- Left/Right wheel SeqGearshift peripheral.
 local modem = peripheral.wrap("top")
 local shifter = peripheral.wrap("front")
 local shaftPerDeg = 360/19.6

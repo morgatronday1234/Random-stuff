@@ -1,6 +1,7 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
+
+--WARNING! This was built for a DEV version of 0.8, Function names have changed!
 
 local glass = peripheral.wrap("back")
 local speaker = peripheral.wrap("right")
@@ -174,7 +175,3 @@ main()
 table.sort(commonColors, function(n1, n2) return (n1["count"] > n2["count"]) end)
 print(textutils.serialize(commonColors))
 ]]
-
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!

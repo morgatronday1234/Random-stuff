@@ -1,20 +1,27 @@
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Made by morgatron
 
-local APIKey = ""
+local APIKey = "" --Add unrealspeech key here
 local aukit = require("aukit")
+
 while(true) do
- local response_from_tts = textutils.unserialiseJSON(
+ local responseFromTts = textutils.unserialiseJSON(
   http.post("https://api.v8.unrealspeech.com/speech", textutils.serialiseJSON({
+   --Body
    ["Text"] = tostring(read()), 
    ["VoiceId"] = "Noah"
   }), {
+   --Headers
    ["Content-Type"] = "application/json", 
-   ["Authorization"] = "Bearer "..APIKey}).readAll()
+   ["Authorization"] = "Bearer "..APIKey
+  }).readAll()
  )
- local tts_data_mp3 = http.get({url = response_from_tts.OutputUri, binary = true}).readAll()
+ local ttsDataMp3 = http.get({
+  ["url"] = responseFromTts.OutputUri, 
+  ["binary"] = true
+ }).readAll()
 
- local dfpwm_uri = http.post("https://remote.craftos-pc.cc/music/upload", tts_data_mp3).readAll()
- shell.execute("austream", "https://remote.craftos-pc.cc/music/content/"..dfpwm_uri..".wav")
+ local dfpwmUri = http.post("https://remote.craftos-pc.cc/music/upload", ttsDataMp3).readAll()
+ shell.execute("austream", ("https://remote.craftos-pc.cc/music/content/%s.wav"):format(dfpwmUri))
 end
 --fs.delete(response_from_tts.TaskId..".dfpwm")

@@ -1,6 +1,7 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
 
+--Warning! This not really a good program- It was a old "quick and dirty" tool for a PVP server. Use at your own risk to intelligence.
 
 --remember to connect a cobblestone storage method like a chest with cobblestone with a modem then right click the modem and paste the network location/path here
 cobble_path = "storagedrawers:standard_drawers_1_2"

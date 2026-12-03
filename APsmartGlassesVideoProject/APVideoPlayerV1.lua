@@ -1,3 +1,8 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
+--WARNING! This was built for a DEV version of 0.8, Function names have changed!
+
 local glass = peripheral.wrap("back")
 local speaker = peripheral.wrap("right")
 local bitmap = require("lua-bitmap")

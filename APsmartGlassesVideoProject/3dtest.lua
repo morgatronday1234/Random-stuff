@@ -1,6 +1,7 @@
---This project is under the CC-BY-4.0 license
+--This project is under the GPLv3 license
 --https://github.com/morgatronday1234
---Read the license!
+
+--WARNING! This was built for a DEV version of 0.8, Function names have changed!
 
 local glass = peripheral.wrap("back")
 local speaker = peripheral.wrap("right")
@@ -130,7 +131,3 @@ end
 objects = loadPixels(startWidth, startHeight, 1)
 
 --main()
-
---This project is under the CC-BY-4.0 license
---https://github.com/morgatronday1234
---Read the license!

@@ -1,5 +1,5 @@
---Made by morgatron
---https://github.com/morgatronday1234/Random-stuff/blob/main/cooker.lua
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
 
 local ferns = {peripheral.find("minecraft:furnace")}
 

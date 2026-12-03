@@ -1,3 +1,6 @@
+--This project is under the GPLv3 license
+--https://github.com/morgatronday1234
+
 local expect = require("cc.expect")
 local scanner = peripheral.wrap("left")
 local args = {...}
